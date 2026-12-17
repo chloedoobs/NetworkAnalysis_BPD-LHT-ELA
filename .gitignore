@@ -1,0 +1,11 @@
+data/
+results/
+.RData
+.RDataTmp*
+.Rhistory
+.Rproj.user/
+.DS_Store
+*.rds
+*.Rda
+*.RData
+*.csv
