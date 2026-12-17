@@ -8,7 +8,7 @@ This repository contains the R code for a network analysis of borderline persona
 
 ## Data
 
-The NESARC data are not included in this repository and cannot be shared. They are not publicly available. Researchers who wish to use them must apply to the National Institute on Alcohol Abuse and Alcoholism (NIAAA).
+The NESARC data is not included in this repository and cannot be shared. The data is not publicly available. Researchers who wish to use them must apply to the National Institute on Alcohol Abuse and Alcoholism (NIAAA).
 
 To run the code, place the data files in a folder called `data/` in the project root. This folder is excluded from the repository by `.gitignore`.
 
@@ -39,6 +39,7 @@ Run the scripts in this order. `NetworkModelSetup.R` is sourced by the others an
 | 5 | `MICENetworkWeighted_BySex.R` | Separate networks for men and women, adjusted for age within each sex |
 | 5 | `FocalNodeAnalysis_Adjusted.R` | Tests whether age at first sexual intercourse remains an overlapping node when other life history nodes are removed |
 | 5 | `NetworkCompTests.R` (sources `NCTSource.R`) | Compares networks across ELA models, weighted and unweighted, and imputed and complete case data |
+| 6 | `MICENetworkWeighted_AgeModeration.R` | 
 
 ## How to run
 
