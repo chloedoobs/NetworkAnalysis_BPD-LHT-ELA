@@ -88,7 +88,7 @@ networks_lw_w <- lapply(adjusted_cor_matrices_lw_w, function(R) {
   EBICglasso(S = R, n = nrow(DATA_LW), gamma = 0.5)
 })
 
-saveRDS(networks_lw_w, file.path(out_dir_lw_w, "networks.rds"))
+saveRDS(networks_lw_w, file.path(out_dir_lw_w, "lw_w_networks.rds"))
 
 ################################################################################
 #                              Network plots
@@ -96,7 +96,7 @@ saveRDS(networks_lw_w, file.path(out_dir_lw_w, "networks.rds"))
 # plots use the same node positions.
 ################################################################################
 
-networks_lw_w <- readRDS(file.path(out_dir_lw_w, "networks.rds"))
+networks_lw_w <- readRDS(file.path(out_dir_lw_w, "lw_w_networks.rds"))
 
 layouts_lw_w <- list()
 
@@ -106,7 +106,7 @@ for (model_name in names(model_list)) {
   mat  <- networks_lw_w[[model_name]]
 
   set.seed(123)
-  layouts_lw_w[[model_name]] <- make_layout(mat, info$labels, repulsion = 0.7)
+  layouts_lw_w[[model_name]] <- make_layout(mat, info$labels)
 
   draw_network(mat, info,
                L            = layouts_lw_w[[model_name]],
@@ -117,16 +117,16 @@ for (model_name in names(model_list)) {
                key_fills    = unname(domain_colours[c("BPD", "LHT", "ELA")]),
                vsize        = 7,
                label_colour = "black",
-               file = file.path(out_dir_lw_w, paste0("network_", display_label, ".pdf")))
+               file = file.path(out_dir_lw_w, paste0("lw_w_network_", display_label, ".pdf")))
 }
 
-saveRDS(layouts_lw_w, file.path(out_dir_lw_w, "layouts.rds"))
+saveRDS(layouts_lw_w, file.path(out_dir_lw_w, "lw_w_layouts.rds"))
 
 ################################################################################
 #                                Centrality
 ################################################################################
 
-networks_lw_w <- readRDS(file.path(out_dir_lw_w, "networks.rds"))
+networks_lw_w <- readRDS(file.path(out_dir_lw_w, "lw_w_networks.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -144,7 +144,7 @@ for (model_name in names(model_list)) {
          y = "Node") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 13))
 
-  ggsave(file.path(out_dir_lw_w, paste0("centrality_", display_label, ".pdf")),
+  ggsave(file.path(out_dir_lw_w, paste0("lw_w_centrality_", display_label, ".pdf")),
          plot = p, width = 10, height = 7)
   cat("Saved centrality plot:", model_name, "\n")
 }
@@ -158,7 +158,7 @@ for (model_name in names(model_list)) {
 # Nodes may belong to more than one community.
 ################################################################################
 
-networks_lw_w <- readRDS(file.path(out_dir_lw_w, "networks.rds"))
+networks_lw_w <- readRDS(file.path(out_dir_lw_w, "lw_w_networks.rds"))
 
 cp_list_lw_w  <- list()   # clique percolation results per model
 cp_label_lw_w <- list()   # maps cpAlgorithm labels back to node codes
@@ -196,7 +196,7 @@ for (model_name in names(model_list)) {
   isolated <- data.frame(node = isolated_codes, community = rep(NA_character_, length(isolated_codes)))
 
   write.csv(rbind(node_overlap, isolated),
-            file.path(out_dir_lw_w, paste0("communities_", model_name, ".csv")),
+            file.path(out_dir_lw_w, paste0("lw_w_communities_", model_name, ".csv")),
             row.names = FALSE)
 
   # Mapping: cpAlgorithm labels to the short node codes
@@ -209,8 +209,8 @@ for (model_name in names(model_list)) {
       "| Isolated nodes:", length(cp$isolated.nodes.labels), "\n")
 }
 
-saveRDS(cp_list_lw_w,  file.path(out_dir_lw_w, "cp_list.rds"))
-saveRDS(cp_label_lw_w, file.path(out_dir_lw_w, "cp_label_map.rds"))
+saveRDS(cp_list_lw_w,  file.path(out_dir_lw_w, "lw_w_cp_list.rds"))
+saveRDS(cp_label_lw_w, file.path(out_dir_lw_w, "lw_w_cp_label_map.rds"))
 
 ################################################################################
 #                        Clique percolation plots
@@ -218,10 +218,10 @@ saveRDS(cp_label_lw_w, file.path(out_dir_lw_w, "cp_label_map.rds"))
 # light grey. Same layout as the network plots.
 ################################################################################
 
-networks_lw_w <- readRDS(file.path(out_dir_lw_w, "networks.rds"))
-layouts_lw_w  <- readRDS(file.path(out_dir_lw_w, "layouts.rds"))
-cp_list_lw_w  <- readRDS(file.path(out_dir_lw_w, "cp_list.rds"))
-cp_label_lw_w <- readRDS(file.path(out_dir_lw_w, "cp_label_map.rds"))
+networks_lw_w <- readRDS(file.path(out_dir_lw_w, "lw_w_networks.rds"))
+layouts_lw_w  <- readRDS(file.path(out_dir_lw_w, "lw_w_layouts.rds"))
+cp_list_lw_w  <- readRDS(file.path(out_dir_lw_w, "lw_w_cp_list.rds"))
+cp_label_lw_w <- readRDS(file.path(out_dir_lw_w, "lw_w_cp_label_map.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -255,6 +255,6 @@ for (model_name in names(model_list)) {
                label_cex    = 1,
                label_colour = "black",
                neg_col      = "#ff00ee",
-               file = file.path(out_dir_lw_w, paste0("communities_", display_label, ".pdf")))
+               file = file.path(out_dir_lw_w, paste0("lw_w_communities_", display_label, ".pdf")))
   cat("Saved community plot:", model_name, "\n")
 }

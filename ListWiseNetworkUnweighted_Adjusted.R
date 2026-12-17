@@ -52,8 +52,8 @@ network_objects_lw_uw <- lapply(model_list, function(network_vars) {
 })
 networks_lw_uw <- lapply(network_objects_lw_uw, function(net) net$graph)
 
-saveRDS(network_objects_lw_uw, file.path(out_dir_lw_uw, "network_objects.rds"))
-saveRDS(networks_lw_uw,        file.path(out_dir_lw_uw, "networks.rds"))
+saveRDS(network_objects_lw_uw, file.path(out_dir_lw_uw, "lw_uw_network_objects.rds"))
+saveRDS(networks_lw_uw,        file.path(out_dir_lw_uw, "lw_uw_networks.rds"))
 
 ################################################################################
 #                              Network plots
@@ -61,7 +61,7 @@ saveRDS(networks_lw_uw,        file.path(out_dir_lw_uw, "networks.rds"))
 # plots use the same node positions.
 ################################################################################
 
-networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "networks.rds"))
+networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_networks.rds"))
 
 layouts_lw_uw <- list()
 
@@ -71,7 +71,7 @@ for (model_name in names(model_list)) {
   mat  <- networks_lw_uw[[model_name]]
 
   set.seed(123)
-  layouts_lw_uw[[model_name]] <- make_layout(mat, info$labels, repulsion = 0.7)
+  layouts_lw_uw[[model_name]] <- make_layout(mat, info$labels)
 
   draw_network(mat, info,
                L            = layouts_lw_uw[[model_name]],
@@ -81,16 +81,16 @@ for (model_name in names(model_list)) {
                key_labels   = c("BPD", "Life History Theory", "Early Life Adversity"),
                key_fills    = unname(domain_colours[c("BPD", "LHT", "ELA")]),
                label_colour = "black",
-               file = file.path(out_dir_lw_uw, paste0("network_", display_label, ".pdf")))
+               file = file.path(out_dir_lw_uw, paste0("lw_uw_network_", display_label, ".pdf")))
 }
 
-saveRDS(layouts_lw_uw, file.path(out_dir_lw_uw, "layouts.rds"))
+saveRDS(layouts_lw_uw, file.path(out_dir_lw_uw, "lw_uw_layouts.rds"))
 
 ################################################################################
 #                                Centrality
 ################################################################################
 
-networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "networks.rds"))
+networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_networks.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -108,7 +108,7 @@ for (model_name in names(model_list)) {
          y = "Node") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 13))
 
-  ggsave(file.path(out_dir_lw_uw, paste0("centrality_", display_label, ".pdf")),
+  ggsave(file.path(out_dir_lw_uw, paste0("lw_uw_centrality_", display_label, ".pdf")),
          plot = p, width = 10, height = 7)
   cat("Saved centrality plot:", model_name, "\n")
 }
@@ -122,7 +122,7 @@ for (model_name in names(model_list)) {
 #                         and preferably above 0.5 (Epskamp et al., 2018)
 ################################################################################
 
-network_objects_lw_uw <- readRDS(file.path(out_dir_lw_uw, "network_objects.rds"))
+network_objects_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_network_objects.rds"))
 
 boot_edges_lw_uw      <- list()
 boot_centrality_lw_uw <- list()
@@ -139,8 +139,8 @@ for (model_name in names(model_list)) {
                                                  statistics = c("Strength", "Betweenness", "Closeness", "ExpectedInfluence"))
 }
 
-saveRDS(boot_edges_lw_uw,      file.path(out_dir_lw_uw, "boot_edges.rds"))
-saveRDS(boot_centrality_lw_uw, file.path(out_dir_lw_uw, "boot_centrality.rds"))
+saveRDS(boot_edges_lw_uw,      file.path(out_dir_lw_uw, "lw_uw_boot_edges.rds"))
+saveRDS(boot_centrality_lw_uw, file.path(out_dir_lw_uw, "lw_uw_boot_centrality.rds"))
 
 # CS coefficients, one row per model
 cs_results_lw_uw <- data.frame()
@@ -152,14 +152,14 @@ for (model_name in names(model_list)) {
 }
 
 print(cs_results_lw_uw)
-write.csv(cs_results_lw_uw, file.path(out_dir_lw_uw, "CS_coefficients.csv"), row.names = FALSE)
+write.csv(cs_results_lw_uw, file.path(out_dir_lw_uw, "lw_uw_CS_coefficients.csv"), row.names = FALSE)
 
 ################################################################################
 #                              Bootstrap Plots
 ################################################################################
 
-boot_edges_lw_uw      <- readRDS(file.path(out_dir_lw_uw, "boot_edges.rds"))
-boot_centrality_lw_uw <- readRDS(file.path(out_dir_lw_uw, "boot_centrality.rds"))
+boot_edges_lw_uw      <- readRDS(file.path(out_dir_lw_uw, "lw_uw_boot_edges.rds"))
+boot_centrality_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_boot_centrality.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -173,7 +173,7 @@ for (model_name in names(model_list)) {
          colour = "Centrality Measure") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 13))
 
-  ggsave(file.path(out_dir_lw_uw, paste0("centrality_stability_", display_label, ".pdf")),
+  ggsave(file.path(out_dir_lw_uw, paste0("lw_uw_centrality_stability_", display_label, ".pdf")),
          plot = p_stab, width = 10, height = 7)
 
   # Edge weight accuracy plot
@@ -185,7 +185,7 @@ for (model_name in names(model_list)) {
          y     = "Edges (ordered by sample value)") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 13))
 
-  ggsave(file.path(out_dir_lw_uw, paste0("edge_accuracy_", display_label, ".pdf")),
+  ggsave(file.path(out_dir_lw_uw, paste0("lw_uw_edge_accuracy_", display_label, ".pdf")),
          plot = p_edge, width = 10, height = 7)
 
   cat("Saved bootstrap plots:", model_name, "\n")
@@ -200,7 +200,7 @@ for (model_name in names(model_list)) {
 # Nodes may belong to more than one community.
 ################################################################################
 
-networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "networks.rds"))
+networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_networks.rds"))
 
 cp_list_lw_uw  <- list()   # clique percolation results per model
 cp_label_lw_uw <- list()   # maps cpAlgorithm labels back to node codes
@@ -237,7 +237,7 @@ for (model_name in names(model_list)) {
   isolated_codes <- info$labels[cp$isolated.nodes.numbers]
   isolated <- data.frame(node = isolated_codes, community = rep(NA_character_, length(isolated_codes)))
   write.csv(rbind(node_overlap, isolated),
-            file.path(out_dir_lw_uw, paste0("communities_", model_name, ".csv")),
+            file.path(out_dir_lw_uw, paste0("lw_uw_communities_", model_name, ".csv")),
             row.names = FALSE)
 
   # Mapping: cpAlgorithm labels to the short node codes
@@ -250,8 +250,8 @@ for (model_name in names(model_list)) {
       "| Isolated nodes:", length(cp$isolated.nodes.labels), "\n")
 }
 
-saveRDS(cp_list_lw_uw,  file.path(out_dir_lw_uw, "cp_list.rds"))
-saveRDS(cp_label_lw_uw, file.path(out_dir_lw_uw, "cp_label_map.rds"))
+saveRDS(cp_list_lw_uw,  file.path(out_dir_lw_uw, "lw_uw_cp_list.rds"))
+saveRDS(cp_label_lw_uw, file.path(out_dir_lw_uw, "lw_uw_cp_label_map.rds"))
 
 ################################################################################
 #                        Clique percolation plots
@@ -259,10 +259,10 @@ saveRDS(cp_label_lw_uw, file.path(out_dir_lw_uw, "cp_label_map.rds"))
 # light grey. Same layout as the network plots.
 ################################################################################
 
-networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "networks.rds"))
-layouts_lw_uw  <- readRDS(file.path(out_dir_lw_uw, "layouts.rds"))
-cp_list_lw_uw  <- readRDS(file.path(out_dir_lw_uw, "cp_list.rds"))
-cp_label_lw_uw <- readRDS(file.path(out_dir_lw_uw, "cp_label_map.rds"))
+networks_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_networks.rds"))
+layouts_lw_uw  <- readRDS(file.path(out_dir_lw_uw, "lw_uw_layouts.rds"))
+cp_list_lw_uw  <- readRDS(file.path(out_dir_lw_uw, "lw_uw_cp_list.rds"))
+cp_label_lw_uw <- readRDS(file.path(out_dir_lw_uw, "lw_uw_cp_label_map.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -296,6 +296,6 @@ for (model_name in names(model_list)) {
                label_cex    = 1,
                label_colour = "black",
                neg_col      = "#ff00ee",
-               file = file.path(out_dir_lw_uw, paste0("communities_", display_label, ".pdf")))
+               file = file.path(out_dir_lw_uw, paste0("lw_uw_communities_", display_label, ".pdf")))
   cat("Saved community plot:", model_name, "\n")
 }

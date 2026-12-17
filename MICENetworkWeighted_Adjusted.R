@@ -116,8 +116,8 @@ for (model_name in names(model_list)) {
   pooled_networks_mice_w[[model_name]] <- reconstruct_adj_from_vector(rubin_res$qbar, network_vars, model_name)
 }
 
-saveRDS(pooled_edge_tables_mice_w, file.path(out_dir_mice_w, "pooled_edge_tables.rds"))
-saveRDS(pooled_networks_mice_w,    file.path(out_dir_mice_w, "pooled_networks.rds"))
+saveRDS(pooled_edge_tables_mice_w, file.path(out_dir_mice_w, "MICE_w_pooled_edge_tables.rds"))
+saveRDS(pooled_networks_mice_w,    file.path(out_dir_mice_w, "MICE_w_pooled_networks.rds"))
 
 ################################################################################
 #                              Network plots
@@ -125,7 +125,7 @@ saveRDS(pooled_networks_mice_w,    file.path(out_dir_mice_w, "pooled_networks.rd
 # plots use the same node positions.
 ################################################################################
 
-pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "pooled_networks.rds"))
+pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "MICE_w_pooled_networks.rds"))
 
 layouts_mice_w <- list()
 
@@ -144,16 +144,16 @@ for (model_name in names(model_list)) {
                key_title    = "Domain",
                key_labels   = c("BPD", "Life History Theory", "Early Life Adversity"),
                key_fills    = unname(domain_colours[c("BPD", "LHT", "ELA")]),
-               file = file.path(out_dir_mice_w, paste0("network_", display_label, ".pdf")))
+               file = file.path(out_dir_mice_w, paste0("MICE_w_network_", display_label, ".pdf")))
 }
 
-saveRDS(layouts_mice_w, file.path(out_dir_mice_w, "layouts.rds"))
+saveRDS(layouts_mice_w, file.path(out_dir_mice_w, "MICE_w_layouts.rds"))
 
 ################################################################################
 #                                Centrality
 ################################################################################
 
-pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "pooled_networks.rds"))
+pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "MICE_w_pooled_networks.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -171,7 +171,7 @@ for (model_name in names(model_list)) {
          y = "Node") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 13))
 
-  ggsave(file.path(out_dir_mice_w, paste0("centrality_", display_label, ".pdf")),
+  ggsave(file.path(out_dir_mice_w, paste0("MICE_w_centrality_", display_label, ".pdf")),
          plot = p, width = 10, height = 7)
   cat("Saved centrality plot:", model_name, "\n")
 }
@@ -185,7 +185,7 @@ for (model_name in names(model_list)) {
 # Nodes may belong to more than one community.
 ################################################################################
 
-pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "pooled_networks.rds"))
+pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "MICE_w_pooled_networks.rds"))
 
 cp_list_mice_w  <- list()   # clique percolation results per model
 cp_label_mice_w <- list()   # maps cpAlgorithm labels back to node codes
@@ -223,7 +223,7 @@ for (model_name in names(model_list)) {
   isolated <- data.frame(node = isolated_codes, community = rep(NA_character_, length(isolated_codes)))
 
   write.csv(rbind(node_overlap, isolated),
-            file.path(out_dir_mice_w, paste0("communities_", model_name, ".csv")),
+            file.path(out_dir_mice_w, paste0("MICE_w_communities_", model_name, ".csv")),
             row.names = FALSE)
 
   # Mapping: cpAlgorithm labels to the short node codes
@@ -236,8 +236,8 @@ for (model_name in names(model_list)) {
       "| Isolated nodes:", length(cp$isolated.nodes.labels), "\n")
 }
 
-saveRDS(cp_list_mice_w,  file.path(out_dir_mice_w, "cp_list.rds"))
-saveRDS(cp_label_mice_w, file.path(out_dir_mice_w, "cp_label_map.rds"))
+saveRDS(cp_list_mice_w,  file.path(out_dir_mice_w, "MICE_w_cp_list.rds"))
+saveRDS(cp_label_mice_w, file.path(out_dir_mice_w, "MICE_w_cp_label_map.rds"))
 
 ################################################################################
 #                        Clique percolation plots
@@ -247,8 +247,8 @@ saveRDS(cp_label_mice_w, file.path(out_dir_mice_w, "cp_label_map.rds"))
 
 pooled_networks_mice_w <- readRDS(file.path(out_dir_mice_w, "pooled_networks.rds"))
 layouts_mice_w         <- readRDS(file.path(out_dir_mice_w, "layouts.rds"))
-cp_list_mice_w         <- readRDS(file.path(out_dir_mice_w, "cp_list.rds"))
-cp_label_mice_w        <- readRDS(file.path(out_dir_mice_w, "cp_label_map.rds"))
+cp_list_mice_w         <- readRDS(file.path(out_dir_mice_w, "MICE_w_cp_list.rds"))
+cp_label_mice_w        <- readRDS(file.path(out_dir_mice_w, "MICE_w_cp_label_map.rds"))
 
 for (model_name in names(model_list)) {
   display_label <- display_names[[model_name]]
@@ -279,6 +279,6 @@ for (model_name in names(model_list)) {
                key_labels   = c(paste("Community", seq_len(n_comm)), "Overlapping", "Isolated"),
                key_fills    = c(pal[seq_len(n_comm)], "grey60", "grey90"),
                label_colour = "black",
-               file = file.path(out_dir_mice_w, paste0("communities_", display_label, ".pdf")))
+               file = file.path(out_dir_mice_w, paste0("MICE_w_communities_", display_label, ".pdf")))
   cat("Saved community plot:", model_name, "\n")
 }

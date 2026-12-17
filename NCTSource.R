@@ -31,14 +31,14 @@ adj_tag <- paste0("Adjusted_", paste(covariate_nodes, collapse = "_"))
 # ------------------------------------------------------------------------------
 
 # Weighted
-adj_mats_w <- readRDS(file.path(results_dir, "Network_List-wise", paste0("Weighted_", adj_tag), "networks.rds"))
+adj_mats_w <- readRDS(file.path(results_dir, "Network_List-wise", paste0("Weighted_", adj_tag), "lw_w_networks.rds"))
 lww_simple    <- adj_mats_w[["simple"]]
 lww_subcon    <- adj_mats_w[["subcon"]]
 lww_depthreat <- adj_mats_w[["depthreat"]]
 all_lw_w <- list(lww_simple, lww_subcon, lww_depthreat)
 
 # Unweighted
-networks_lw_uw <- readRDS(file.path(results_dir, "Network_List-wise", paste0("Unweighted_", adj_tag), "networks.rds"))
+networks_lw_uw <- readRDS(file.path(results_dir, "Network_List-wise", paste0("Unweighted_", adj_tag), "lw_uw_networks.rds"))
 lwu_simple    <- networks_lw_uw[["simple"]]
 lwu_subcon    <- networks_lw_uw[["subcon"]]
 lwu_depthreat <- networks_lw_uw[["depthreat"]]
@@ -50,7 +50,7 @@ all_lw_uw <- list(lwu_simple, lwu_subcon, lwu_depthreat)
 
 # Weighted
 p_adj_mats_w <- readRDS(file.path(results_dir, "MultipleImputation", paste0("Weighted_", adj_tag),
-                                  "pooled_networks.rds"))
+                                  "MICE_w_pooled_networks.rds"))
 MICEw_simple    <- p_adj_mats_w[["simple"]]
 MICEw_subcon    <- p_adj_mats_w[["subcon"]]
 MICEw_depthreat <- p_adj_mats_w[["depthreat"]]
@@ -58,7 +58,7 @@ all_MICE_w <- list(MICEw_simple, MICEw_subcon, MICEw_depthreat)
 
 # Unweighted
 p_adj_mats_uw <- readRDS(file.path(results_dir, "MultipleImputation", paste0("Unweighted_", adj_tag),
-                                   "pooled_networks.rds"))
+                                   "MICE_uw_pooled_networks.rds"))
 MICEu_simple    <- p_adj_mats_uw[["simple"]]
 MICEu_subcon    <- p_adj_mats_uw[["subcon"]]
 MICEu_depthreat <- p_adj_mats_uw[["depthreat"]]
