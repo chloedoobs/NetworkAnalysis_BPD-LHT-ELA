@@ -47,12 +47,12 @@ focal_node_full <- "FirstSexualIntercourseAge"
 other_lht       <- setdiff(lht_labels, focal_node) # the six other life history nodes
 
 MICE_adj_dir <- file.path(results_dir, "MultipleImputation", paste0("Weighted_", adj_tag))
-focal_dir    <- file.path(results_dir, "SensitivityAnalysis", paste0("FocalNodeAnalysis_", adj_tag))
+focal_dir    <- file.path(results_dir, "SensitivityAnalysis_Adjusted_Age", paste0("FocalNodeAnalysis_", adj_tag))
 dir.create(focal_dir, recursive = TRUE, showWarnings = FALSE)
 
 cor_matrices <- readRDS(file.path(MICE_adj_dir, "weighted_cor_matrices_with_covariates.rds"))
-cp_main      <- readRDS(file.path(MICE_adj_dir, "cp_list.rds"))
-pooled_main  <- readRDS(file.path(MICE_adj_dir, "pooled_networks.rds"))
+cp_main      <- readRDS(file.path(MICE_adj_dir, "MICE_w_cp_list.rds"))
+pooled_main  <- readRDS(file.path(MICE_adj_dir, "MICE_w_pooled_networks.rds"))
 
 # Sample size for EBICglasso (same in every imputed dataset)
 n_obs <- nrow(readRDS(file.path(MICE_dir, "DATA_LIST_processed.rds"))[[1]])

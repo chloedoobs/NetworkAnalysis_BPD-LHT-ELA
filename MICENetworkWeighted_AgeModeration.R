@@ -255,7 +255,7 @@ ggsave(file.path(out_dir_age, "B1_somatic_by_age.pdf"), p_somatic, width = 10, h
 ################################################################################
 
 # Settings: the cut point read from the B1 plot (the same age for both sexes, or one each)
-age_cut    <- c(Men = NA, Women = NA)   # for example c(Men = 40, Women = 40)
+age_cut    <- c(Men = 40, Women = 40)   
 cut_shifts <- c(-5, 0, 5)               # sensitivity check: cut moved 5 years earlier and later
 stopifnot(!anyNA(age_cut))
 
