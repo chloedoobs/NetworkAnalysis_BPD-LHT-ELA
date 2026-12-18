@@ -51,7 +51,7 @@ library(here)
 source(here("NetworkModelSetup.R"))   # packages, folders, variable lists, helper functions
 library(CliquePercolation)
 
-out_dir_age <- file.path(results_dir, "MultipleImputation", "Weighted_BySex_AgeAnalysis")
+out_dir_age <- file.path(results_dir, "MultipleImputation", "Weighted_BySex_FullAgeAnalysis")
 dir.create(out_dir_age, recursive = TRUE, showWarnings = FALSE)
 
 DATA_LIST <- readRDS(file.path(MICE_dir, "DATA_LIST_processed.rds"))   # 20 imputed datasets
@@ -184,9 +184,19 @@ for (sex in names(sexes)) {
   cat("Finished:", sex, "\n")
 }
 
-saveRDS(list(mod_effects = mod_effects, edges_by_age = edges_by_age),
+results_by_imp <- list(mod_effects = mod_effects, edges_by_age = edges_by_age)
+
+saveRDS(results_by_imp,
         file.path(out_dir_age, "A_results_by_imputation.rds"))
 
+# Age moderation effect of every link in each imputation (0 = not selected) 
+mod_by_imp <- NULL
+for (sex in names(sexes)) {
+  tab <- data.frame(sex = sex, link = link_names, results_by_imp$mod_effects[[sex]])
+  names(tab)[-(1:2)] <- paste0("imp_", 1:n_imp)
+  mod_by_imp <- rbind(mod_by_imp, tab)
+}
+write.csv(mod_by_imp, file.path(out_dir_age, "A_results_by_imputation.csv"), row.names = FALSE)
 ################################################################################
 #                    A2. Pooling across imputations
 # Regularised estimates have no standard errors, so each estimate is pooled as
